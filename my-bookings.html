@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Bookings — BusGo</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-brand">🚌 BusGo</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="booking.html">Book Ticket</a></li>
+      <li><a href="my-bookings.html" class="active">My Bookings</a></li>
+      <li><a href="admin.html">Admin</a></li>
+    </ul>
+    <div class="nav-auth">
+      <a href="login.html" class="btn btn-outline">Login</a>
+      <a href="register.html" class="btn btn-primary">Register</a>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()">&#9776;</button>
+  </nav>
+
+  <div class="page-header">
+    <h1>My Bookings</h1>
+    <p>View and manage your reservations</p>
+  </div>
+
+  <div class="bookings-container">
+
+    <div class="bookings-toolbar">
+      <input type="text" id="search-booking" placeholder="Search by reference or city..." oninput="filterBookings()"/>
+      <select id="filter-status" onchange="filterBookings()">
+        <option value="all">All Bookings</option>
+        <option value="confirmed">Confirmed</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+    </div>
+
+    <div id="bookings-list"></div>
+
+  </div>
+
+  <!-- CANCEL MODAL -->
+  <div class="modal-overlay hidden" id="cancel-modal">
+    <div class="modal">
+      <h3>Cancel Booking?</h3>
+      <p>Are you sure you want to cancel booking <strong id="cancel-ref"></strong>? This cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn btn-danger" onclick="confirmCancel()">Yes, Cancel</button>
+        <button class="btn btn-outline" onclick="closeModal()">Go Back</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-bottom"><p>&copy; 2025 BusGo. All rights reserved.</p></div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/my-bookings.js"></script>
+</body>
+</html>

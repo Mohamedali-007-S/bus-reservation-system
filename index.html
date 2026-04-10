@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BusGo — Bus Reservation System</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand">🚌 BusGo</div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="booking.html">Book Ticket</a></li>
+      <li><a href="my-bookings.html">My Bookings</a></li>
+      <li><a href="admin.html">Admin</a></li>
+    </ul>
+    <div class="nav-auth">
+      <a href="login.html" class="btn btn-outline">Login</a>
+      <a href="register.html" class="btn btn-primary">Register</a>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()">&#9776;</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Travel Smarter,<br/>Book Faster</h1>
+      <p>Reserve your bus seat in under 2 minutes. Safe, easy, and affordable.</p>
+
+      <!-- SEARCH FORM -->
+      <div class="search-box">
+        <div class="search-row">
+          <div class="field">
+            <label>From</label>
+            <select id="from">
+              <option value="">Select City</option>
+              <option>Amsterdam</option>
+              <option>Rotterdam</option>
+              <option>Utrecht</option>
+              <option>The Hague</option>
+              <option>Eindhoven</option>
+              <option>Groningen</option>
+            </select>
+          </div>
+          <div class="swap-btn" onclick="swapCities()">&#8644;</div>
+          <div class="field">
+            <label>To</label>
+            <select id="to">
+              <option value="">Select City</option>
+              <option>Amsterdam</option>
+              <option>Rotterdam</option>
+              <option>Utrecht</option>
+              <option>The Hague</option>
+              <option>Eindhoven</option>
+              <option>Groningen</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Date</label>
+            <input type="date" id="travel-date"/>
+          </div>
+          <div class="field">
+            <label>Passengers</label>
+            <select id="passengers">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </div>
+          <button class="btn btn-primary search-btn" onclick="searchBuses()">Search Buses</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <h2 class="section-title">Why Choose BusGo?</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>Safe & Secure</h3>
+        <p>All bookings are encrypted and your data is never shared with third parties.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Instant Booking</h3>
+        <p>Book your seat in seconds. Get instant confirmation via email.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💸</div>
+        <h3>Best Prices</h3>
+        <p>We compare fares across routes so you always get the best deal.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🕐</div>
+        <h3>24/7 Support</h3>
+        <p>Round-the-clock customer support to help you whenever you need.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- POPULAR ROUTES -->
+  <section class="routes">
+    <h2 class="section-title">Popular Routes</h2>
+    <div class="routes-grid" id="routes-container"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="nav-brand">🚌 BusGo</div>
+        <p>Making travel easy and affordable for everyone.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="booking.html">Book Ticket</a></li>
+          <li><a href="my-bookings.html">My Bookings</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p>📧 support@busgo.com</p>
+        <p>📞 +31 20 000 0000</p>
+        <p>📍 Rotterdam, Netherlands</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 BusGo. All rights reserved. | College Project</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Set min date to today
+    document.getElementById('travel-date').min = new Date().toISOString().split('T')[0];
+    document.getElementById('travel-date').value = new Date().toISOString().split('T')[0];
+
+    // Load popular routes
+    const container = document.getElementById('routes-container');
+    popularRoutes.forEach(route => {
+      container.innerHTML += `
+        <div class="route-card" onclick="window.location.href='booking.html?from=${route.from}&to=${route.to}'">
+          <div class="route-cities">${route.from} → ${route.to}</div>
+          <div class="route-info">
+            <span>⏱ ${route.duration}</span>
+            <span class="route-price">From €${route.price}</span>
+          </div>
+        </div>`;
+    });
+  </script>
+</body>
+</html>

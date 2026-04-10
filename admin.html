@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Panel — BusGo</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-brand">🚌 BusGo <span class="admin-badge">Admin</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="booking.html">Book Ticket</a></li>
+      <li><a href="my-bookings.html">My Bookings</a></li>
+      <li><a href="admin.html" class="active">Admin</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()">&#9776;</button>
+  </nav>
+
+  <!-- ADMIN LOGIN -->
+  <div id="admin-login" class="admin-login-wrap">
+    <div class="login-card">
+      <div class="login-icon">🔐</div>
+      <h2>Admin Login</h2>
+      <p>Enter credentials to access the admin panel</p>
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="admin-user" placeholder="admin"/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="admin-pass" placeholder="••••••••"/>
+      </div>
+      <button class="btn btn-primary" style="width:100%" onclick="adminLogin()">Login</button>
+      <p class="hint">Default: admin / admin123</p>
+    </div>
+  </div>
+
+  <!-- ADMIN DASHBOARD -->
+  <div id="admin-dashboard" class="hidden">
+
+    <div class="page-header">
+      <h1>Admin Dashboard</h1>
+      <p>Manage buses, routes, and bookings</p>
+    </div>
+
+    <div class="admin-container">
+
+      <!-- STATS -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num" id="stat-bookings">0</div>
+          <div class="stat-label">Total Bookings</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-buses">0</div>
+          <div class="stat-label">Active Buses</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-revenue">€0</div>
+          <div class="stat-label">Total Revenue</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-cancelled">0</div>
+          <div class="stat-label">Cancellations</div>
+        </div>
+      </div>
+
+      <!-- TABS -->
+      <div class="admin-tabs">
+        <button class="tab-btn active" onclick="showTab('tab-bookings', this)">All Bookings</button>
+        <button class="tab-btn" onclick="showTab('tab-buses', this)">Manage Buses</button>
+        <button class="tab-btn" onclick="showTab('tab-routes', this)">Routes</button>
+      </div>
+
+      <!-- BOOKINGS TAB -->
+      <div id="tab-bookings" class="tab-content">
+        <div class="table-wrap">
+          <table class="admin-table" id="bookings-table">
+            <thead>
+              <tr>
+                <th>Ref</th><th>Passenger</th><th>Route</th>
+                <th>Date</th><th>Seats</th><th>Fare</th><th>Status</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="bookings-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- BUSES TAB -->
+      <div id="tab-buses" class="tab-content hidden">
+        <button class="btn btn-primary" onclick="showAddBusForm()" style="margin-bottom:1rem">+ Add New Bus</button>
+
+        <div class="step-card hidden" id="add-bus-form">
+          <h3>Add New Bus</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Bus Number</label>
+              <input type="text" id="bus-number" placeholder="BG-001"/>
+            </div>
+            <div class="form-group">
+              <label>From</label>
+              <select id="bus-from">
+                <option>Amsterdam</option><option>Rotterdam</option>
+                <option>Utrecht</option><option>The Hague</option>
+                <option>Eindhoven</option><option>Groningen</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>To</label>
+              <select id="bus-to">
+                <option>Amsterdam</option><option>Rotterdam</option>
+                <option>Utrecht</option><option>The Hague</option>
+                <option>Eindhoven</option><option>Groningen</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Departure Time</label>
+              <input type="time" id="bus-departure" value="09:00"/>
+            </div>
+            <div class="form-group">
+              <label>Arrival Time</label>
+              <input type="time" id="bus-arrival" value="11:00"/>
+            </div>
+            <div class="form-group">
+              <label>Price (€)</label>
+              <input type="number" id="bus-price" placeholder="15"/>
+            </div>
+            <div class="form-group">
+              <label>Total Seats</label>
+              <input type="number" id="bus-seats" placeholder="40" value="40"/>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="addBus()">Add Bus</button>
+          <button class="btn btn-outline" onclick="document.getElementById('add-bus-form').classList.add('hidden')" style="margin-left:0.5rem">Cancel</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Bus No.</th><th>Route</th><th>Departure</th><th>Arrival</th><th>Price</th><th>Seats</th><th>Action</th></tr>
+            </thead>
+            <tbody id="buses-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ROUTES TAB -->
+      <div id="tab-routes" class="tab-content hidden">
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Route</th><th>Distance</th><th>Duration</th><th>Base Price</th><th>Bookings</th></tr>
+            </thead>
+            <tbody id="routes-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-bottom"><p>&copy; 2025 BusGo. All rights reserved.</p></div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
